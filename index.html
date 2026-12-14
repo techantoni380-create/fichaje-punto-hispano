@@ -40,8 +40,20 @@ button{cursor:pointer}
 .moonbite{opacity:var(--bite,0);transition:opacity 2s}
 .win{fill:var(--win)}.win0{fill:var(--win0)}.lampg{fill:var(--lamp)}
 :root[data-sky=noche] .lampg,:root[data-sky=atardecer] .lampg{filter:drop-shadow(0 0 10px #ffd36b)}
-.swim{animation:swim var(--t,18s) ease-in-out infinite alternate;animation-delay:var(--d,0s)}@keyframes swim{from{transform:translateX(-60px)}to{transform:translateX(90px)}}
-.ferry{animation:ferry 34s ease-in-out infinite alternate}@keyframes ferry{from{transform:translateX(0)}to{transform:translateX(800px)}}
+.glide{animation:glide var(--t,120s) linear infinite;animation-delay:var(--d,0s)}@keyframes glide{from{transform:translateX(var(--a,-200px))}to{transform:translateX(var(--b,1800px))}}
+.ripple{transform-box:fill-box;transform-origin:center;animation:ripple 4.5s ease-out infinite;animation-delay:var(--d,0s);opacity:0}@keyframes ripple{0%{transform:scale(.55);opacity:.45}100%{transform:scale(1.35);opacity:0}}
+:root[data-sky=noche]{--haloO:.45}
+/* tiempo real (Open-Meteo, Opfikon): capas de nieve, lluvia, niebla y nubes; paleta según temperatura */
+.wxl{display:none}
+:root[data-wx=snow] .wx-snow,:root[data-wx=rain] .wx-rain,:root[data-wx=fog] .wx-fog,:root[data-wx=cloudy] .wx-veil,:root[data-wx=rain] .wx-veil,:root[data-wx=snow] .wx-veil,:root[data-wx=fog] .wx-veil{display:inline}
+.flake{animation:fall var(--t,16s) linear infinite;animation-delay:var(--d,0s)}@keyframes fall{from{transform:translate(0,-60px)}to{transform:translate(140px,1080px)}}
+.drop{animation:rain var(--t,1.1s) linear infinite;animation-delay:var(--d,0s)}@keyframes rain{from{transform:translate(0,-140px)}to{transform:translate(170px,1100px)}}
+:root[data-temp=frio]{--gold:color-mix(in srgb,var(--snow) 84%,var(--ice));--gold2:var(--snow);--hill:color-mix(in srgb,var(--snow) 58%,var(--hill2));--leaf2:color-mix(in srgb,var(--snow) 40%,var(--leaf));--bush:color-mix(in srgb,var(--snow) 45%,var(--roof2));--peach2:color-mix(in srgb,var(--snow) 70%,var(--peach))}
+:root[data-temp=calor]{--gold:color-mix(in srgb,var(--leaf2) 40%,#ecc45a);--gold2:color-mix(in srgb,var(--leaf2) 25%,#f3d77e);--hill:color-mix(in srgb,var(--hill2) 55%,#86c07c);--haloO:1.2}
+:root[data-temp=calor][data-sky=noche]{--haloO:.45}
+.wxt{white-space:nowrap;text-transform:none}
+@media(max-width:520px){.wxsep{display:none}.wxt{display:block}}
+.ferry{animation:glide var(--t,200s) linear infinite;animation-delay:var(--d,0s)}
 .idle{justify-content:flex-end!important;padding-bottom:4%!important}
 .plate{display:flex;flex-direction:column;align-items:center;background:var(--plate);color:var(--plateInk);border-radius:22px;padding:8px 28px 14px;box-shadow:0 10px 30px -14px rgba(0,0,0,.45)}
 .idle .plate .clock,.idle .plate .date{color:var(--plateInk)}.idle .plate .clock small{color:var(--plateInk);opacity:.7}
@@ -50,20 +62,20 @@ button{cursor:pointer}
 /* paisaje en movimiento */
 .cl{animation:drift var(--t,110s) linear infinite;animation-delay:var(--d,0s)}
 @keyframes drift{from{transform:translateX(-420px)}to{transform:translateX(1900px)}}
-.glow{transform-box:fill-box;transform-origin:center;animation:glow 7s ease-in-out infinite}
-@keyframes glow{50%{transform:scale(1.14);opacity:.18}}
-.birds{animation:fly 46s linear infinite;animation-delay:var(--d,0s)}
-@keyframes fly{from{transform:translate(-120px,40px)}to{transform:translate(1750px,-90px)}}
-.wing{transform-box:fill-box;transform-origin:center;animation:flap .55s ease-in-out infinite alternate}
-@keyframes flap{to{transform:scaleY(-.5)}}
-.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--t,6s) ease-in-out infinite alternate;animation-delay:var(--d,0s)}
-@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
-.shim{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;opacity:.6;stroke-dasharray:26 60;animation:shim 5s linear infinite}
-@keyframes shim{to{stroke-dashoffset:-172}}
-.smoke{transform-box:fill-box;transform-origin:center;animation:smoke 7s ease-out infinite;animation-delay:var(--d,0s);opacity:0}
-@keyframes smoke{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(30px,-110px) scale(2.2)}}
-.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 1.8s ease-in-out infinite alternate}
-@keyframes wave{from{transform:skewY(-5deg) scaleX(.96)}to{transform:skewY(5deg)}}
+.glow{animation:glow 9s ease-in-out infinite}
+@keyframes glow{50%{opacity:.78}}
+.birds{animation:fly 70s linear infinite;animation-delay:var(--d,0s)}
+@keyframes fly{from{transform:translate(-160px,30px)}to{transform:translate(1780px,-70px)}}
+.wing{transform-box:fill-box;transform-origin:center;animation:flap .42s ease-in-out infinite alternate}
+@keyframes flap{to{transform:scaleY(.45)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway calc(var(--t,6s)*1.6) ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes sway{from{transform:rotate(-.45deg)}to{transform:rotate(.6deg)}}
+.shim{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;opacity:.38;stroke-dasharray:34 70;animation:shim 11s linear infinite}
+@keyframes shim{to{stroke-dashoffset:-208}}
+.smoke{transform-box:fill-box;transform-origin:center;animation:smoke 10s ease-out infinite;animation-delay:var(--d,0s);opacity:0}
+@keyframes smoke{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.55}100%{opacity:0;transform:translate(46px,-120px) scale(2.4)}}
+.flag{transform-box:fill-box;transform-origin:0 50%;animation:wave 2.8s ease-in-out infinite alternate}
+@keyframes wave{from{transform:skewY(-3deg) scaleX(.97)}to{transform:skewY(2.5deg)}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -260,9 +272,26 @@ select,input,textarea{border:1px solid var(--line);background:var(--paper);borde
 <script>
 {
 const PINE='M20 0 L34 30 H27 L38 56 H29 L40 86 H23 V100 H17 V86 H0 L11 56 H2 L13 30 H6Z';
-function pine(x,y,h,c,i){const w=h*.4;return`<g class="sway" style="--t:${5+i%4}s;--d:-${i%5}s"><path d="${PINE}" transform="translate(${x} ${y}) scale(${w/40} ${h/100})" fill="${c}"/></g>`}
+function pine(x,y,h,c,i){const w=h*.4;return`<g transform="translate(${x} ${y}) scale(${w/40} ${h/100})"><path d="${PINE}" fill="${c}"/><path d="M20 0 L34 30 H27 L38 56 H29 L40 86 H23 V100 H20Z" fill="#000" opacity=".14"/></g>`}
 function leafy(x,y,h,c,i){return`<g class="sway" style="--t:${6+i%3}s;--d:-${i%4}s"><rect x="${x-3}" y="${y-h*.45}" width="6" height="${h*.45}" fill="#7a5a3a"/><ellipse cx="${x}" cy="${y-h*.62}" rx="${h*.26}" ry="${h*.36}" fill="${c}"/><ellipse cx="${x+h*.07}" cy="${y-h*.66}" rx="${h*.12}" ry="${h*.26}" fill="#fff" opacity=".18"/></g>`}
-const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="var(--cloud,#fff)" opacity=".85"><ellipse cx="60" cy="30" rx="60" ry="16"/><ellipse cx="45" cy="20" rx="26" ry="20"/><ellipse cx="80" cy="16" rx="30" ry="22"/></g>`;
+const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 42 Q0 26 20 24 Q22 8 42 8 Q54 -8 76 2 Q96 -4 104 14 Q126 12 130 30 Q140 34 138 42Z" fill="var(--cloud,#fff)" opacity=".9"/><path d="M4 42 Q36 33 70 37 Q104 32 136 42Z" fill="var(--sky3)" opacity=".45"/><path d="M42 10 Q54 -4 74 4" stroke="#fff" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/></g>`;
+const DEFS=`<radialGradient id="gsun"><stop offset="0" stop-color="var(--sun)" stop-opacity=".7"/><stop offset=".38" stop-color="var(--sun)" stop-opacity=".28"/><stop offset="1" stop-color="var(--sun)" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ghz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky3)" stop-opacity="0"/><stop offset="1" stop-color="var(--sky3)" stop-opacity=".6"/></linearGradient>
+  <linearGradient id="gref" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gcl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d99a6" stop-opacity=".55"/><stop offset="1" stop-color="#8d99a6" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gfog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f2" stop-opacity="0"/><stop offset=".5" stop-color="#eef2f2" stop-opacity=".55"/><stop offset="1" stop-color="#eef2f2" stop-opacity=".35"/></linearGradient>
+  <radialGradient id="gvig" cx=".5" cy=".45" r=".75"><stop offset=".6" stop-color="#0b1a22" stop-opacity="0"/><stop offset="1" stop-color="#0b1a22" stop-opacity=".22"/></radialGradient>`;
+const haze=(y,h)=>`<rect x="0" y="${y}" width="1600" height="${h}" fill="url(#ghz)"/>`;
+const vignette=`<rect width="1600" height="1000" fill="url(#gvig)" pointer-events="none"/>`;
+const sunDisc=(sx,sy,sr)=>`<g class="sunpos"><circle cx="${sx}" cy="${sy}" r="${sr}" fill="var(--sun)"/><circle cx="${sx-sr*.18}" cy="${sy-sr*.18}" r="${sr*.78}" fill="#fff" opacity=".12"/><circle class="moonbite" cx="${sx+sr*.4}" cy="${sy-sr*.22}" r="${sr*.9}" fill="url(#gsk)"/><g style="opacity:var(--haloO,1)"><circle class="glow" cx="${sx}" cy="${sy}" r="${sr*2.7}" fill="url(#gsun)"/></g></g>`;
+/* cordillera con caras en sombra y nieve en las cimas altas */
+function range(pts,base,col,snowAbove){let s=`<path d="M${pts[0][0]} ${base} ${pts.map(p=>'L'+p[0]+' '+p[1]).join(' ')} L${pts.at(-1)[0]} ${base}Z" fill="${col}"/>`;
+  for(let i=1;i<pts.length-1;i++){const[vx,vy]=pts[i-1],[px,py]=pts[i],[nx,ny]=pts[i+1];if(!(py<vy&&py<ny))continue;
+    s+=`<path d="M${px} ${py} L${nx} ${ny} L${nx} ${base} L${px+(nx-px)*.22} ${base}Z" fill="#14283a" opacity=".13"/>`;
+    if(py<snowAbove){const f=Math.min(.5,Math.max(.22,(snowAbove-py)/(Math.min(vy,ny)-py))),L=[px+(vx-px)*f,py+(vy-py)*f],R=[px+(nx-px)*f*.8,py+(ny-py)*f*.8],m=(a,b,t)=>a+(b-a)*t;
+      s+=`<path d="M${px} ${py} L${L[0]} ${L[1]} L${m(L[0],px,.3)} ${m(L[1],py,.25)} L${m(L[0],R[0],.38)} ${m(L[1],R[1],.38)+12} L${m(L[0],R[0],.55)} ${m(L[1],R[1],.5)-4} L${m(L[0],R[0],.75)} ${m(L[1],R[1],.75)+8} L${R[0]} ${R[1]}Z" fill="var(--snow)"/>`;
+      s+=`<path d="M${px} ${py} L${R[0]} ${R[1]} L${m(L[0],R[0],.75)} ${m(L[1],R[1],.75)+8} L${m(L[0],R[0],.55)} ${m(L[1],R[1],.5)-4}Z" fill="var(--ice)" opacity=".55"/>`}}
+  return s}
 const bird=(x,y,s)=>`<path class="wing" d="M${x} ${y} q${6*s} -${7*s} ${12*s} 0 q${6*s} -${7*s} ${12*s} 0" stroke="var(--fir)" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
 function sceneAlpes(){
   let far='',mid='',front='';
@@ -272,27 +301,26 @@ function sceneAlpes(){
   [[20,860,200],[90,900,150],[1520,880,190]].forEach((p,i)=>front+=pine(p[0],p[1],p[2],'#244c48',i+2));
   return`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">
   <defs><linearGradient id="gsk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".55" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky3)"/></linearGradient>
-  <filter id="grn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .4 0"/></filter></defs>
+  ${DEFS}</defs>
   <rect width="1600" height="1000" fill="url(#gsk)"/>
   <g class="stars"><circle cx="0" cy="30" r="1.5" fill="#fff" class="tw" style="--d:-0s"/><circle cx="397" cy="203" r="2.3" fill="#fff" class="tw" style="--d:-1s"/><circle cx="794" cy="376" r="3.1" fill="#fff" class="tw" style="--d:-2s"/><circle cx="1191" cy="169" r="1.5" fill="#fff" class="tw" style="--d:-3s"/><circle cx="1588" cy="342" r="2.3" fill="#fff" class="tw" style="--d:-4s"/><circle cx="385" cy="135" r="3.1" fill="#fff" class="tw" style="--d:-0s"/><circle cx="782" cy="308" r="1.5" fill="#fff" class="tw" style="--d:-1s"/><circle cx="1179" cy="101" r="2.3" fill="#fff" class="tw" style="--d:-2s"/><circle cx="1576" cy="274" r="3.1" fill="#fff" class="tw" style="--d:-3s"/><circle cx="373" cy="67" r="1.5" fill="#fff" class="tw" style="--d:-4s"/><circle cx="770" cy="240" r="2.3" fill="#fff" class="tw" style="--d:-0s"/><circle cx="1167" cy="33" r="3.1" fill="#fff" class="tw" style="--d:-1s"/><circle cx="1564" cy="206" r="1.5" fill="#fff" class="tw" style="--d:-2s"/><circle cx="361" cy="379" r="2.3" fill="#fff" class="tw" style="--d:-3s"/><circle cx="758" cy="172" r="3.1" fill="#fff" class="tw" style="--d:-4s"/><circle cx="1155" cy="345" r="1.5" fill="#fff" class="tw" style="--d:-0s"/><circle cx="1552" cy="138" r="2.3" fill="#fff" class="tw" style="--d:-1s"/><circle cx="349" cy="311" r="3.1" fill="#fff" class="tw" style="--d:-2s"/><circle cx="746" cy="104" r="1.5" fill="#fff" class="tw" style="--d:-3s"/><circle cx="1143" cy="277" r="2.3" fill="#fff" class="tw" style="--d:-4s"/><circle cx="1540" cy="70" r="3.1" fill="#fff" class="tw" style="--d:-0s"/><circle cx="337" cy="243" r="1.5" fill="#fff" class="tw" style="--d:-1s"/><circle cx="734" cy="36" r="2.3" fill="#fff" class="tw" style="--d:-2s"/><circle cx="1131" cy="209" r="3.1" fill="#fff" class="tw" style="--d:-3s"/><circle cx="1528" cy="382" r="1.5" fill="#fff" class="tw" style="--d:-4s"/><circle cx="325" cy="175" r="2.3" fill="#fff" class="tw" style="--d:-0s"/><circle cx="722" cy="348" r="3.1" fill="#fff" class="tw" style="--d:-1s"/><circle cx="1119" cy="141" r="1.5" fill="#fff" class="tw" style="--d:-2s"/><circle cx="1516" cy="314" r="2.3" fill="#fff" class="tw" style="--d:-3s"/><circle cx="313" cy="107" r="3.1" fill="#fff" class="tw" style="--d:-4s"/><circle cx="710" cy="280" r="1.5" fill="#fff" class="tw" style="--d:-0s"/><circle cx="1107" cy="73" r="2.3" fill="#fff" class="tw" style="--d:-1s"/><circle cx="1504" cy="246" r="3.1" fill="#fff" class="tw" style="--d:-2s"/><circle cx="301" cy="39" r="1.5" fill="#fff" class="tw" style="--d:-3s"/><circle cx="698" cy="212" r="2.3" fill="#fff" class="tw" style="--d:-4s"/><circle cx="1095" cy="385" r="3.1" fill="#fff" class="tw" style="--d:-0s"/><circle cx="1492" cy="178" r="1.5" fill="#fff" class="tw" style="--d:-1s"/><circle cx="289" cy="351" r="2.3" fill="#fff" class="tw" style="--d:-2s"/><circle cx="686" cy="144" r="3.1" fill="#fff" class="tw" style="--d:-3s"/><circle cx="1083" cy="317" r="1.5" fill="#fff" class="tw" style="--d:-4s"/></g>
-  <g class="sunpos"><circle class="glow" cx="960" cy="250" r="170" fill="var(--sun)" style="opacity:var(--glowO,.35)"/><circle cx="960" cy="250" r="112" fill="var(--sun)"/><circle class="moonbite" cx="1005" cy="225" r="100" fill="url(#gsk)"/></g>
+  ${sunDisc(960,250,112)}
   <g class="cl" style="--t:120s;--d:-20s">${cloud(0,120,1.4)}</g><g class="cl" style="--t:160s;--d:-90s">${cloud(0,200,1)}</g><g class="cl" style="--t:140s;--d:-60s">${cloud(0,70,.8)}</g>
   <g class="birds" style="--d:-10s"><g transform="translate(0 260)">${bird(0,0,1)}${bird(30,14,.8)}${bird(-26,18,.7)}</g></g>
   <g class="birds" style="--d:-32s"><g transform="translate(0 180)">${bird(0,0,.9)}${bird(24,10,.7)}</g></g>
-  <path d="M700 620 L1010 200 L1330 620Z" fill="var(--ice)"/>
-  <path d="M1010 200 L1330 620 L1100 620 L1040 420Z" fill="#000" opacity=".08"/>
-  <path d="M1010 200 L1090 310 L1062 300 L1040 330 L1015 300 L990 335 L965 305 L940 320Z" fill="var(--snow)"/>
-  <path d="M0 640 L90 470 L150 520 L240 330 L300 400 L360 300 L440 450 L520 380 L640 640Z" fill="var(--peach)"/>
-  <path d="M240 330 L300 400 L262 420 L250 380 L210 470 L180 450Z M360 300 L440 450 L400 470 L370 380 L330 420Z" fill="var(--peach2)"/>
-  <path d="M1180 640 L1290 420 L1340 470 L1420 290 L1480 380 L1530 330 L1600 450 V640Z" fill="var(--peach)"/>
-  <path d="M1420 290 L1480 380 L1450 400 L1430 340 L1390 420 L1370 400Z" fill="var(--peach2)"/>
-  <path d="M0 650 Q300 560 560 640 T1100 630 T1600 600 V1000 H0Z" fill="var(--hill)"/>
+  <g opacity=".55">${range([[380,640],[520,430],[600,470],[700,360],[790,420],[860,330],[940,400],[1180,340],[1260,420],[1360,380],[1500,640]],660,'var(--ice)',400)}</g>
+  ${haze(300,360)}
+  ${range([[700,640],[880,390],[930,420],[1010,200],[1090,330],[1130,300],[1330,640]],660,'var(--ice)',360)}
+  ${range([[0,640],[90,470],[150,520],[240,330],[300,400],[360,300],[440,450],[520,380],[640,640]],660,'var(--peach)',370)}
+  ${range([[1180,640],[1290,420],[1340,470],[1420,290],[1480,380],[1530,330],[1600,450],[1600,640]],660,'var(--peach)',360)}
+  ${haze(420,240)}
+  <path d="M0 650 Q300 560 560 640 T1100 630 T1600 600 V1000 H0Z" fill="var(--hill)"/><path d="M0 650 Q300 560 560 640 T1100 630 T1600 600" stroke="#fff" stroke-width="3" fill="none" opacity=".18"/>
   ${far}
   <path d="M0 720 Q250 660 520 715 T1080 700 T1600 690 V1000 H0Z" fill="var(--hill2)"/>
   ${mid}
   <path d="M0 790 Q400 730 800 780 T1600 760 V1000 H0Z" fill="var(--gold)"/>
   <path d="M220 820 Q420 790 620 820 Q420 850 220 820Z M1060 800 Q1250 775 1440 805 Q1250 830 1060 800Z" fill="var(--gold2)"/>
-  <path d="M900 775 Q1010 800 930 835 Q780 885 990 930 Q1130 965 1040 1000 L700 1000 Q840 950 660 905 Q520 860 720 820 Q820 795 800 775Z" fill="var(--river)"/>
+  <path d="M900 775 Q1010 800 930 835 Q780 885 990 930 Q1130 965 1040 1000 L700 1000 Q840 950 660 905 Q520 860 720 820 Q820 795 800 775Z" fill="var(--river)"/><path d="M900 775 Q1010 800 930 835 Q780 885 990 930 Q1130 965 1040 1000" stroke="#fff" stroke-width="4" fill="none" opacity=".25"/>
   <path class="shim" d="M820 800 Q900 815 840 840"/><path class="shim" d="M760 870 Q700 895 820 915" style="animation-delay:-2s"/><path class="shim" d="M900 950 Q960 970 900 990" style="animation-delay:-3.5s"/>
   <ellipse cx="760" cy="925" rx="34" ry="13" fill="#9aa7a3"/><ellipse cx="752" cy="920" rx="20" ry="6" fill="#fff" opacity=".35"/><ellipse cx="985" cy="965" rx="22" ry="9" fill="#9aa7a3"/>
   <g><circle class="smoke" cx="1153" cy="740" r="9" fill="#fff"/><circle class="smoke" cx="1153" cy="740" r="9" fill="#fff" style="--d:-2.3s"/><circle class="smoke" cx="1153" cy="740" r="9" fill="#fff" style="--d:-4.6s"/>
@@ -305,7 +333,7 @@ function sceneAlpes(){
   ${front}
   <g class="sway" style="--t:4s"><path d="M1380 1000 Q1390 930 1420 900 M1400 1000 Q1420 920 1470 890 M1430 1000 Q1450 940 1500 925 M1360 1000 Q1350 940 1330 915" stroke="var(--bush)" stroke-width="7" fill="none" stroke-linecap="round"/></g>
   <g class="sway" style="--t:5s;--d:-2s"><path d="M300 1000 Q300 950 280 925 M320 1000 Q330 945 360 920 M340 1000 Q360 960 400 950" stroke="var(--bush)" stroke-width="6" fill="none" stroke-linecap="round"/></g>
-  
+  ${endPart()}
   </svg>`;
 }
 let sd=1;const rnd=()=>(sd=(sd*9301+49297)%233280)/233280;
@@ -315,13 +343,18 @@ function skyPart(sx,sy,sr){
   return`<defs><linearGradient id="gsk" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1000"><stop offset="0" stop-color="var(--sky1)"/><stop offset=".55" stop-color="var(--sky2)"/><stop offset="1" stop-color="var(--sky3)"/></linearGradient>
   <linearGradient id="gw" gradientUnits="userSpaceOnUse" x1="0" y1="680" x2="0" y2="1000"><stop offset="0" stop-color="var(--water1)"/><stop offset="1" stop-color="var(--water2)"/></linearGradient>
   <pattern id="tiles" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="16" height="16" fill="var(--roof)"/><rect width="8" height="8" fill="var(--gold)" opacity=".55"/></pattern>
-  <filter id="grn"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .3 0 0 0 0 .25 0 0 0 .4 0"/></filter></defs>
+  ${DEFS}</defs>
   <rect width="1600" height="1000" fill="url(#gsk)"/><g class="stars">${stars}</g>
-  <g class="sunpos"><circle class="glow" cx="${sx}" cy="${sy}" r="${sr*1.5}" fill="var(--sun)" style="opacity:var(--glowO,.35)"/><circle cx="${sx}" cy="${sy}" r="${sr}" fill="var(--sun)"/><circle class="moonbite" cx="${sx+sr*.4}" cy="${sy-sr*.22}" r="${sr*.9}" fill="url(#gsk)"/></g>
+  ${sunDisc(sx,sy,sr)}
   <g class="cl" style="--t:120s;--d:-20s">${cloud(0,120,1.4)}</g><g class="cl" style="--t:160s;--d:-90s">${cloud(0,210,1)}</g><g class="cl" style="--t:140s;--d:-60s">${cloud(0,60,.8)}</g>
   <g class="birds" style="--d:-10s"><g transform="translate(0 240)">${bird(0,0,1)}${bird(30,14,.8)}${bird(-26,18,.7)}</g></g>`;
 }
-const endPart=()=>``;
+let wxCache='';
+function wxLayer(){if(wxCache)return wxCache;let f='',r='';
+  for(let i=0;i<48;i++){const x=(i*233)%1700-120,r0=1.6+(i%4)*.8,t=13+(i*7)%10;f+=`<circle class="flake" cx="${x}" cy="0" r="${r0}" fill="#fff" opacity="${.55+(i%3)*.15}" style="--t:${t}s;--d:-${((i*3.7)%t).toFixed(1)}s"/>`}
+  for(let i=0;i<64;i++){const x=(i*157)%1760-160,t=(0.9+(i%5)*.12).toFixed(2);r+=`<path class="drop" d="M${x} 0 l7 24" stroke="#fff" stroke-width="1.4" opacity=".38" stroke-linecap="round" style="--t:${t}s;--d:-${((i*.173)%t).toFixed(2)}s"/>`}
+  return wxCache=`<g class="wxl wx-veil"><rect width="1600" height="720" fill="url(#gcl)"/></g><g class="wxl wx-fog"><rect y="300" width="1600" height="700" fill="url(#gfog)"/></g><g class="wxl wx-snow">${f}</g><g class="wxl wx-rain">${r}</g>`}
+const endPart=()=>wxLayer()+vignette;
 function wins(x,y,w,h,cw=22,rh=30){let s='';const c=Math.max(1,Math.floor((w-10)/cw)),r=Math.max(1,Math.floor((h-24)/rh)),ox=x+(w-c*cw)/2+6;
   for(let j=0;j<r;j++)for(let i=0;i<c;i++)s+=`<rect class="${rnd()<.55?'win':'win0'}" x="${ox+i*cw}" y="${y+14+j*rh}" width="10" height="14" rx="1.5"/>`;return s}
 function houses(x0,x1,base,hmin,hmax,arc){let s='',x=x0;
@@ -337,9 +370,12 @@ function bridge(x,y,w,n,h){const aw=w/n;let s=`<rect x="${x}" y="${y}" width="${
   for(let i=0;i<w;i+=14)s+=`<rect x="${x+i+3}" y="${y-14}" width="6" height="12" fill="var(--stone)"/>`;
   for(let i=0;i<n;i++){const cx=x+aw*i+aw/2,r=Math.min(aw*.4,h*.75),k=Math.min(aw*.4,r*1.6);s+=`<path d="M${cx-k} ${y+h} V${y+h-r*.3} A${k} ${r*.7} 0 0 1 ${cx+k} ${y+h-r*.3} V${y+h}Z" fill="var(--water2)" opacity=".85"/>`}
   return s+`<rect x="${x}" y="${y}" width="${w}" height="6" fill="#fff" opacity=".18"/>`}
-function water(y){let s=`<rect y="${y}" width="1600" height="${1000-y}" fill="url(#gw)"/>`;
-  for(let i=0;i<9;i++){const yy=y+30+i*((1000-y-40)/9),x=(i*331)%1300;s+=`<path class="shim" d="M${x} ${yy} H${x+140+i%3*60}" style="animation-delay:-${i%5}s"/>`}return s}
-function swan(x,y,s,i){return`<g class="swim" style="--d:-${i*6}s;--t:${16+i*4}s"><g transform="translate(${x} ${y}) scale(${s})">
+function water(y){let s=`<rect y="${y}" width="1600" height="${1000-y}" fill="url(#gw)"/><rect y="${y}" width="1600" height="46" fill="url(#gref)"/><rect y="${y}" width="1600" height="3" fill="#fff" opacity=".35"/>`;
+  for(let i=0;i<8;i++){const yy=y+40+i*((1000-y-50)/8),x=(i*331)%1300;s+=`<path class="shim" d="M${x} ${yy} H${x+120+i%3*70}" style="animation-delay:-${(i*1.7).toFixed(1)}s;opacity:${(.18+i*.035).toFixed(2)}"/>`}return s}
+function swan(x,y,s,i){const a=-x-140,b=1740-x,t=150+i*30,d=-((x+140)/1880*t).toFixed(1);
+  return`<g class="glide" style="--a:${a}px;--b:${b}px;--t:${t}s;--d:${d}s"><g transform="translate(${x} ${y}) scale(${s})">
+  <path d="M-22 10 Q-42 7 -60 5 M-22 12 Q-42 15 -60 19" stroke="#fff" stroke-width="1.3" opacity=".22" fill="none" stroke-linecap="round"/>
+  <ellipse class="ripple" cx="-2" cy="11" rx="40" ry="6" fill="none" stroke="#fff" stroke-width="1.2" style="--d:-${i*1.5}s"/>
   <ellipse cx="0" cy="14" rx="30" ry="5" fill="#fff" opacity=".22"/><path d="M-26 4 Q-10 14 20 6 Q26 -2 14 -6 Q-4 -10 -26 4Z" fill="#fbfbf6"/><path d="M-14 -2 Q2 -14 14 -6 Q0 -4 -14 -2Z" fill="#e6e6dc"/>
   <path d="M16 -2 Q24 -10 18 -22 Q14 -32 22 -34" stroke="#fbfbf6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M22 -36 L32 -32 L22 -30Z" fill="#e98a3a"/><circle cx="21" cy="-34" r="1.4" fill="#222"/></g></g>`}
 function clump(x,y,r,c,i){return`<g class="sway" style="--t:${6+i%3}s;--d:-${i%4}s"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.7}" cy="${y+r*.3}" r="${r*.7}" fill="${c}"/><circle cx="${x+r*.7}" cy="${y+r*.25}" r="${r*.75}" fill="${c}"/><circle cx="${x-r*.2}" cy="${y-r*.3}" r="${r*.45}" fill="#fff" opacity=".12"/></g>`}
@@ -352,8 +388,9 @@ function hands(cx,cy,r){return`<line class="hh" x1="${cx}" y1="${cy}" x2="${cx}"
 function sceneRio(){sd=11;
   let back=houses(60,700,620,90,150)+houses(880,1600,620,100,160);
   return`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${skyPart(1150,420,160)}
-  <path d="M0 520 L160 440 L260 480 L420 400 L560 470 L700 430 L900 480 L1080 420 L1260 470 L1440 410 L1600 460 V640 H0Z" fill="var(--ice)"/>
-  <path d="M420 400 L470 425 L440 428 L420 440 L400 420Z M1080 420 L1120 440 L1095 444 L1075 452 L1060 436Z M1440 410 L1480 432 L1455 436 L1430 446Z" fill="var(--snow)"/>
+  <g opacity=".5">${range([[0,500],[120,420],[220,460],[330,380],[480,450],[600,400],[760,450],[980,390],[1140,450],[1300,380],[1460,430],[1600,400]],640,'var(--ice)',430)}</g>
+  ${range([[0,520],[160,440],[260,480],[420,370],[560,470],[700,430],[900,480],[1080,395],[1260,470],[1440,385],[1600,460]],640,'var(--ice)',450)}
+  ${haze(380,260)}
   <path d="M0 560 Q400 500 800 550 T1600 540 V700 H0Z" fill="var(--hill)"/>
   ${back}
   <rect x="380" y="430" width="44" height="200" fill="var(--w2)"/><rect x="446" y="430" width="44" height="200" fill="var(--w2)"/><path d="M376 432 a26 30 0 0 1 52 0Z M442 432 a26 30 0 0 1 52 0Z" fill="var(--spire)"/>${wins(380,440,44,180)}${wins(446,440,44,180)}<rect x="360" y="540" width="150" height="90" fill="var(--w1)"/>${wins(360,540,150,90)}
@@ -374,6 +411,8 @@ function sceneRio(){sd=11;
 function sceneReloj(){sd=23;
   const left=houses(0,720,720,150,210,true),right=houses(900,1600,720,150,220,true),back=houses(0,1600,580,80,130);
   return`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${skyPart(1180,300,130)}
+  ${range([[0,500],[140,420],[260,460],[420,360],[580,450],[700,410],[960,470],[1120,390],[1280,450],[1440,370],[1600,440]],620,'var(--ice)',430)}
+  ${haze(340,280)}
   <path d="M0 520 Q300 450 600 500 T1200 480 T1600 470 V640 H0Z" fill="var(--hill2)"/>
   ${[60,160,260,1300,1420,1520].map((x,i)=>clump(x,500+i%2*12,40,'var(--leaf2)',i)).join('')}
   ${back}${left}${right}
@@ -391,6 +430,8 @@ function sceneReloj(){sd=23;
 
 function sceneCatedral(){sd=37;
   return`<svg viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMax slice">${skyPart(330,300,120)}
+  ${range([[0,510],[180,430],[300,470],[520,380],[700,460],[860,420],[1040,470],[1200,380],[1380,450],[1500,400],[1600,450]],620,'var(--ice)',440)}
+  ${haze(340,280)}
   <path d="M0 540 Q400 470 800 520 T1600 500 V680 H0Z" fill="var(--hill)"/>
   ${houses(0,620,640,90,150)}${houses(1000,1600,640,90,150)}
   <rect x="620" y="470" width="380" height="180" fill="var(--sand)"/><path d="M610 472 L700 380 H930 L1010 472Z" fill="url(#tiles)"/>
@@ -400,7 +441,7 @@ function sceneCatedral(){sd=37;
   ${[60,200,330,480,1060,1190,1330,1480].map((x,i)=>clump(x,640,44,'var(--leaf)',i)).join('')}
   ${water(720)}
   ${bridge(-20,700,1640,4,110)}
-  <g class="ferry"><g transform="translate(300 900)"><path d="M-50 0 H50 L38 18 H-38Z" fill="var(--w1)"/><rect x="-24" y="-24" width="48" height="24" rx="4" fill="var(--roof)"/><rect x="-16" y="-18" width="10" height="10" class="win"/><rect x="4" y="-18" width="10" height="10" class="win"/><line x1="0" y1="-24" x2="0" y2="-60" stroke="var(--fir)" stroke-width="2"/></g></g>
+  <g class="ferry" style="--a:-460px;--b:1460px;--t:220s;--d:-88s"><g transform="translate(300 900)"><path d="M-52 14 L-150 6 M-52 16 L-150 26" stroke="#fff" stroke-width="2" opacity=".35" stroke-linecap="round"/><path d="M-50 0 H50 L38 18 H-38Z" fill="var(--w1)"/><rect x="-24" y="-24" width="48" height="24" rx="4" fill="var(--roof)"/><rect x="-16" y="-18" width="10" height="10" class="win"/><rect x="4" y="-18" width="10" height="10" class="win"/><line x1="0" y1="-24" x2="0" y2="-60" stroke="var(--fir)" stroke-width="2"/></g></g>
   ${swan(1200,880,1.2,1)}
   ${endPart()}</svg>`}
 
@@ -484,7 +525,7 @@ const fullDate=d=>d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',mon
 function drawT(){
   const now=new Date(),e=TS.emp&&emp(TS.emp);
   const bar=`<div class="sbar"><img src="${LOGO}" alt=""><span>Punto Hispano · Mi fichaje</span><b id="sbt">${hm(now)}</b></div>`;
-  const clock=`<div class="date">${fullDate(now)}</div><div class="clock" id="clk">${hm(now)}<small>:${pad(now.getSeconds())}</small></div>`;
+  const clock=`<div class="date">${fullDate(now)}<span class="wxd">${wxLabel()}</span></div><div class="clock" id="clk">${hm(now)}<small>:${pad(now.getSeconds())}</small></div>`;
   let p='';
   if(!e){
     p=`${clock}<form class="login" id="login"><input name="n" inputmode="numeric" autocomplete="username" placeholder="Nº empleado (ej. 05)" aria-label="Número de empleado" required>
@@ -642,14 +683,29 @@ function route(){const v='terminal';
   if(v==='panel')renderP()}
 addEventListener('hashchange',route);
 setInterval(()=>{if(!$('clk'))return;const n=new Date();$('clk').innerHTML=hm(n)+'<small>:'+pad(n.getSeconds())+'</small>';$('sbt').textContent=hm(n)},1000);
-try{const c=document.createElement('canvas');c.width=c.height=140;const x=c.getContext('2d'),d=x.createImageData(140,140);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=26}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')}catch(e){}
+/* ---------- tiempo en Opfikon (Open-Meteo, sin clave) ---------- */
+var WX={t:null,code:null,ts:0};
+function wxKind(c){return c==null?null:c<=1?'clear':c===2?'partly':c===3?'cloudy':c<=48?'fog':((c>=71&&c<=77)||c===85||c===86)?'snow':'rain'}
+function wxLabel(){if(WX.t==null)return'';const k=wxKind(WX.code),night=document.documentElement.dataset.sky==='noche';
+  const ic={clear:night?'🌙':'☀️',partly:night?'☁️':'⛅',cloudy:'☁️',fog:'🌫️',rain:'🌧️',snow:'❄️'}[k]||'';
+  return `<span class="wxsep"> · </span><span class="wxt">${ic} ${Math.round(WX.t)} °C en Opfikon</span>`}
+function applyWx(){const r=document.documentElement;if(WX.t==null)return;const k=wxKind(WX.code);
+  r.dataset.wx=k;r.dataset.temp=(k==='snow'||WX.t<=2)?'frio':WX.t>=24?'calor':WX.t<=12?'fresco':'templado';
+  document.querySelectorAll('.wxd').forEach(e=>e.innerHTML=wxLabel())}
+async function getWx(){try{const j=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.4316&longitude=8.5717&current=temperature_2m,weather_code&timezone=Europe%2FZurich')).json();
+  if(j&&j.current&&typeof j.current.temperature_2m==='number'){WX={t:j.current.temperature_2m,code:j.current.weather_code,ts:Date.now()};try{localStorage.setItem('ph-wx',JSON.stringify(WX))}catch(e){}}}catch(e){}applyWx()}
+{const q=new URLSearchParams(location.search);
+  if(q.has('temp')){WX={t:+q.get('temp'),code:+(q.get('codigo')||0),ts:Date.now()};setTimeout(applyWx)}
+  else{try{const c=JSON.parse(localStorage.getItem('ph-wx')||'null');if(c&&Date.now()-c.ts<3*3600e3)WX=c}catch(e){}
+    setTimeout(applyWx);getWx();setInterval(getWx,15*60e3)}}
+try{const c=document.createElement('canvas');c.width=c.height=140;const x=c.getContext('2d'),d=x.createImageData(140,140);for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255|0;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=13}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain','url('+c.toDataURL()+')')}catch(e){}
 let lastScene=curScene();const paint=()=>{lastScene=curScene();$('wall').innerHTML=scene();drawT();setHands()};paint();
 $('scnSel').onchange=e=>{scnMode=e.target.value;paint()};
 setInterval(()=>{setHands();if(curScene()!==lastScene)paint()},30000);
 const PH={amanecer:[6,9],dia:[9,18],atardecer:[18,21]};let skyMode='auto';
 const phaseNow=()=>{const h=new Date().getHours();for(const k in PH)if(h>=PH[k][0]&&h<PH[k][1])return k;return'noche'};
 const NAMES={amanecer:'Amanecer',dia:'Día',atardecer:'Atardecer',noche:'Noche'};
-function applySky(){const p=skyMode==='auto'?phaseNow():skyMode;document.documentElement.dataset.sky=p;$('skySel').options[0].textContent='Automático ('+NAMES[p]+')'}
+function applySky(){const p=skyMode==='auto'?phaseNow():skyMode;document.documentElement.dataset.sky=p;$('skySel').options[0].textContent='Automático ('+NAMES[p]+')';document.querySelectorAll('.wxd').forEach(e=>e.innerHTML=wxLabel())}
 $('skySel').onchange=e=>{skyMode=e.target.value;applySky()};applySky();setInterval(applySky,60000);
 const still=$('still');const setStill=v=>{document.body.classList.toggle('paused',v);still.setAttribute('aria-pressed',v);still.textContent=v?'Mover paisaje':'Pausar paisaje'};
 try{setStill(matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
