@@ -52,6 +52,7 @@ button{cursor:pointer}
 :root[data-temp=calor]{--gold:color-mix(in srgb,var(--leaf2) 40%,#ecc45a);--gold2:color-mix(in srgb,var(--leaf2) 25%,#f3d77e);--hill:color-mix(in srgb,var(--hill2) 55%,#86c07c);--haloO:1.2}
 :root[data-temp=calor][data-sky=noche]{--haloO:.45}
 .wxt{white-space:nowrap;text-transform:none}
+.de{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;opacity:.85;margin-top:2px}.plate .de svg,.de svg{position:static;inset:auto;z-index:auto;width:16px;height:16px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 @media(max-width:520px){.wxsep{display:none}.wxt{display:block}}
 .ferry{animation:glide var(--t,200s) linear infinite;animation-delay:var(--d,0s)}
 .idle{justify-content:flex-end!important;padding-bottom:4%!important}
@@ -528,6 +529,9 @@ function zuNow(){try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Z
 function franja(){const m=zuNow().min;return m<360?'madrugada':m<780?'manana':m<1230?'tarde':'noche'}
 function saludo(){return{madrugada:'Buenas noches',manana:'Buenos días',tarde:'Buenas tardes',noche:'Buenas noches'}[franja()]}
 function despedida(){const z=zuNow(),fr=franja();if((z.dow===5&&z.min>=780)||z.dow===6)return'¡Buen fin de semana';return{madrugada:'¡Que descanses',manana:'¡Hasta luego',tarde:'¡Hasta mañana',noche:'¡Que descanses'}[fr]}
+/* toque en alemán (Suiza alemana) */
+const CHF='<svg viewBox="0 0 32 32" aria-label="Suiza" role="img"><rect width="32" height="32" fill="#d52b1e"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>';
+function gruss(k){const fr=franja(),z=zuNow();if(k==='adios'){if((z.dow===5&&z.min>=780)||z.dow===6)return'Schönes Wochenende!';return fr==='manana'?'Bis später!':fr==='tarde'?'Schönen Feierabend!':'Gute Nacht!'}return{madrugada:'Gute Nacht',manana:'Guten Morgen',tarde:'Guten Tag',noche:'Guten Abend'}[fr]}
 function drawT(){
   const now=new Date(),e=TS.emp&&emp(TS.emp);
   const bar=`<div class="sbar"><img src="${LOGO}" alt=""><span>Punto Hispano · Mi fichaje</span><b id="sbt">${hm(now)}</b></div>`;
@@ -537,14 +541,14 @@ function drawT(){
     p=`${clock}<form class="login" id="login"><input name="n" inputmode="numeric" autocomplete="username" placeholder="Nº empleado (ej. 05)" aria-label="Número de empleado" required>
     <input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="PIN" aria-label="PIN" required><button class="btn pri">Entrar</button></form><div class="err">${esc(TS.err)}</div>`;
   }else if(TS.msg){const m=TS.msg;
-    p=`<div class="ring" style="background:${T[m.type].c}">✓</div><div class="big">${esc(m.title)}</div><div class="date">${T[m.type].l} registrada a las ${hm(m.ts)} · ${LOC[m.loc]}</div><div>${esc(m.sub)}</div>`;
+    p=`<div class="ring" style="background:${T[m.type].c}">✓</div><div class="big">${esc(m.title)}</div>${m.de?`<div class="de">${CHF}<span>${esc(m.de)}</span></div>`:''}<div class="date">${T[m.type].l} registrada a las ${hm(m.ts)} · ${LOC[m.loc]}</div><div>${esc(m.sub)}</div>`;
   }else{
     const st=state(e.n).s,w=worked(e.n,dk(now)).t,blocked=false;
     const places=e.remote?['oficina','taller','remoto']:['oficina','taller'];
     const here=st==='fuera'?`<div class="here">Estoy en: ${places.map(l=>`<button type="button" data-loc="${l}" aria-pressed="${TS.net===l}">${LOC[l]}</button>`).join('')}</div>`:'';
     const acts={fuera:['IN'],dentro:['PAUSE','OUT'],pausa:['BACK','OUT']}[st];
     const cls={IN:'a-in',PAUSE:'a-pause',BACK:'a-back',OUT:'a-out'},lb={IN:'Entrada',PAUSE:'Pausa',BACK:'Vuelta',OUT:'Salida'};
-    p=`<div class="hello">${saludo()}, ${esc(e.name)}</div>${clock}
+    p=`<div class="hello">${saludo()}, ${esc(e.name)}</div><div class="de">${CHF}<span>Grüezi · ${gruss('hola')}</span></div>${clock}
     <div class="stat"><span class="pill p-${st}"><i class="dot" style="background:currentColor"></i>${st==='fuera'?'fuera de jornada':st==='pausa'?'en pausa':'trabajando'}</span><span>Hoy llevas <b>${dur(w)}</b></span></div>
     ${blocked?`<p class="block">Estás fuera de la red de Punto Hispano y tu usuario no tiene el teletrabajo activado. Ficha desde la oficina o el taller, o pídeselo a administración.</p>`
       :`${here}<div class="acts">${acts.map(a=>`<button class="act ${cls[a]}" data-a="${a}">${lb[a]}</button>`).join('')}</div>`}<button type="button" class="bye" id="bye">No soy ${esc(e.name)} · salir</button>`;
@@ -584,8 +588,8 @@ $('screen').addEventListener('click',ev=>{
   const e=emp(TS.emp),a=b.dataset.a,ts=Date.now();DB.punches.push({id:uid++,emp:e.n,type:a,ts,loc:TS.net,orig:'ordenador',corr:[]});save();
   const w=dur(worked(e.n,dk(ts)).t),f=e.name;
   const fr=franja(),zm=zuNow().min,comida=zm>=690&&zm<900;
-  const m={IN:['¡'+saludo()+', '+f+'!',fr==='manana'||fr==='tarde'?'Que tengas buena jornada.':'Que tengas buen turno.'],PAUSE:[(comida?'Buen provecho, ':'Buen descanso, ')+f,'Llevas '+w+' hoy.'],BACK:['De vuelta, '+f,'Llevas '+w+' hoy.'],OUT:[despedida()+', '+f+'!','Hoy has trabajado '+w+'.']}[a];
-  TS.msg={type:a,ts,loc:TS.net,title:m[0],sub:m[1]};drawT();renderP();clearTimeout(msgT);msgT=setTimeout(()=>{TS.msg=null;drawT()},4000)});
+  const m={IN:['¡'+saludo()+', '+f+'!',fr==='manana'||fr==='tarde'?'Que tengas buena jornada.':'Que tengas buen turno.',gruss('hola')+'!'],PAUSE:[(comida?'Buen provecho, ':'Buen descanso, ')+f,'Llevas '+w+' hoy.',comida?'En Guete!':'Gute Pause!'],BACK:['De vuelta, '+f,'Llevas '+w+' hoy.','Willkommen zurück!'],OUT:[despedida()+', '+f+'!','Hoy has trabajado '+w+'.',gruss('adios')]}[a];
+  TS.msg={type:a,ts,loc:TS.net,title:m[0],sub:m[1],de:m[2]};drawT();renderP();clearTimeout(msgT);msgT=setTimeout(()=>{TS.msg=null;drawT()},4000)});
 $('side').addEventListener('click',ev=>{
   if(ev.target.closest('#logout')){TS.emp=null;TS.msg=null;try{localStorage.removeItem('ph-sesion')}catch(x){}return drawT()}
   const p=ev.target.closest('.pick');if(p){const i=$('screen').querySelector('[name=n]');if(i){i.value=nn(+p.dataset.n);$('screen').querySelector('[name=pin]').focus()}}});
