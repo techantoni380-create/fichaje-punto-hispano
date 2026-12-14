@@ -503,6 +503,7 @@ let DB;
 try{DB=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!DB||!DB.emps)DB=seed();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+if(!DB.emps.some(e=>e.name==='Santiago')){DB.emps.push({n:Math.max(0,...DB.emps.map(e=>e.n))+1,name:'Santiago',role:'Empleado',dept:'Oficina',pin:'1234',hours:45});save()}
 const emp=n=>DB.emps.find(e=>e.n===n);
 const actv=()=>DB.emps.filter(e=>e.active!==false);
 const dayP=(n,k)=>DB.punches.filter(p=>p.emp===n&&dk(p.ts)===k).sort((a,b)=>a.ts-b.ts);
