@@ -686,10 +686,10 @@ setInterval(()=>{if(!$('clk'))return;const n=new Date();$('clk').innerHTML=hm(n)
 /* ---------- tiempo en Opfikon (Open-Meteo, sin clave) ---------- */
 var WX={t:null,code:null,ts:0};
 function wxKind(c){return c==null?null:c<=1?'clear':c===2?'partly':c===3?'cloudy':c<=48?'fog':((c>=71&&c<=77)||c===85||c===86)?'snow':'rain'}
-function wxLabel(){if(WX.t==null)return'';const k=wxKind(WX.code),night=document.documentElement.dataset.sky==='noche';
+function wxLabel(){if(!WX||WX.t==null)return'';const k=wxKind(WX.code),night=document.documentElement.dataset.sky==='noche';
   const ic={clear:night?'🌙':'☀️',partly:night?'☁️':'⛅',cloudy:'☁️',fog:'🌫️',rain:'🌧️',snow:'❄️'}[k]||'';
   return `<span class="wxsep"> · </span><span class="wxt">${ic} ${Math.round(WX.t)} °C en Opfikon</span>`}
-function applyWx(){const r=document.documentElement;if(WX.t==null)return;const k=wxKind(WX.code);
+function applyWx(){const r=document.documentElement;if(!WX||WX.t==null)return;const k=wxKind(WX.code);
   r.dataset.wx=k;r.dataset.temp=(k==='snow'||WX.t<=2)?'frio':WX.t>=24?'calor':WX.t<=12?'fresco':'templado';
   document.querySelectorAll('.wxd').forEach(e=>e.innerHTML=wxLabel())}
 async function getWx(){try{const j=await(await fetch('https://api.open-meteo.com/v1/forecast?latitude=47.4316&longitude=8.5717&current=temperature_2m,weather_code&timezone=Europe%2FZurich')).json();
