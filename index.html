@@ -52,6 +52,8 @@ button{cursor:pointer}
 :root[data-temp=calor]{--gold:color-mix(in srgb,var(--leaf2) 40%,#ecc45a);--gold2:color-mix(in srgb,var(--leaf2) 25%,#f3d77e);--hill:color-mix(in srgb,var(--hill2) 55%,#86c07c);--haloO:1.2}
 :root[data-temp=calor][data-sky=noche]{--haloO:.45}
 .wxt{white-space:nowrap;text-transform:none}
+.sbar svg{width:16px;height:16px;border-radius:3px;flex:none;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}.sbar .sde{opacity:.75}@media(max-width:520px){.sbar .sde{display:none}}
+.dedate{font-size:13px;margin:0 0 2px}@media(max-width:520px){.login input::placeholder{font-size:14px}}
 .de{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;opacity:.85;margin-top:2px}.plate .de svg,.de svg{position:static;inset:auto;z-index:auto;width:16px;height:16px;border-radius:3px;flex:none;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
 @media(max-width:520px){.wxsep{display:none}.wxt{display:block}}
 .ferry{animation:glide var(--t,200s) linear infinite;animation-delay:var(--d,0s)}
@@ -127,7 +129,7 @@ body.paused .wall *,body.paused .idle *{animation-play-state:paused!important}
 .idle>*:not(svg){position:relative;z-index:1}
 .clock{font:600 clamp(52px,8vw,96px)/.95 Outfit,sans-serif;color:#24403d}
 .clock small{font-size:.4em;color:#5f7471}
-.date{font-size:17px;font-weight:600;color:#24403d;text-transform:capitalize}
+.date{font-size:17px;font-weight:600;color:#24403d}.date::first-letter{text-transform:uppercase}
 .tap{margin-top:8px;background:var(--calm);color:#fff;border-radius:999px;padding:11px 26px;font-weight:600;animation:pulse 2.4s ease-in-out infinite;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
 @keyframes pulse{50%{transform:scale(1.05)}}
 .pad{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:14px;height:100%}
@@ -531,15 +533,16 @@ function saludo(){return{madrugada:'Buenas noches',manana:'Buenos días',tarde:'
 function despedida(){const z=zuNow(),fr=franja();if((z.dow===5&&z.min>=780)||z.dow===6)return'¡Buen fin de semana';return{madrugada:'¡Que descanses',manana:'¡Hasta luego',tarde:'¡Hasta mañana',noche:'¡Que descanses'}[fr]}
 /* toque en alemán (Suiza alemana) */
 const CHF='<svg viewBox="0 0 32 32" aria-label="Suiza" role="img"><rect width="32" height="32" fill="#d52b1e"/><path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff"/></svg>';
+function deDate(d){try{return d.toLocaleDateString('de-CH',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/Zurich'})}catch(x){return''}}
 function gruss(k){const fr=franja(),z=zuNow();if(k==='adios'){if((z.dow===5&&z.min>=780)||z.dow===6)return'Schönes Wochenende!';return fr==='manana'?'Bis später!':fr==='tarde'?'Schönen Feierabend!':'Gute Nacht!'}return{madrugada:'Gute Nacht',manana:'Guten Morgen',tarde:'Guten Tag',noche:'Guten Abend'}[fr]}
 function drawT(){
   const now=new Date(),e=TS.emp&&emp(TS.emp);
-  const bar=`<div class="sbar"><img src="${LOGO}" alt=""><span>Punto Hispano · Mi fichaje</span><b id="sbt">${hm(now)}</b></div>`;
-  const clock=`<div class="date">${fullDate(now)}<span class="wxd">${wxLabel()}</span></div><div class="clock" id="clk">${hm(now)}<small>:${pad(now.getSeconds())}</small></div>`;
+  const bar=`<div class="sbar"><img src="${LOGO}" alt=""><span>Punto Hispano · Mi fichaje <span class="sde">· Zeiterfassung</span></span>${CHF}<b id="sbt">${hm(now)}</b></div>`;
+  const clock=`<div class="date">${fullDate(now)}<span class="wxd">${wxLabel()}</span></div><div class="de dedate"><span>${e?'':'Grüezi · '}${deDate(now)}</span></div><div class="clock" id="clk">${hm(now)}<small>:${pad(now.getSeconds())}</small></div>`;
   let p='';
   if(!e){
-    p=`${clock}<form class="login" id="login"><input name="n" inputmode="numeric" autocomplete="username" placeholder="Nº empleado (ej. 05)" aria-label="Número de empleado" required>
-    <input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="PIN" aria-label="PIN" required><button class="btn pri">Entrar</button></form><div class="err">${esc(TS.err)}</div>`;
+    p=`${clock}<form class="login" id="login"><input name="n" inputmode="numeric" autocomplete="username" placeholder="Nº · Personalnr." aria-label="Número de empleado" required>
+    <input name="pin" type="password" inputmode="numeric" maxlength="4" autocomplete="current-password" placeholder="PIN" aria-label="PIN" required><button class="btn pri">Entrar · Anmelden</button></form><div class="err">${esc(TS.err)}</div>`;
   }else if(TS.msg){const m=TS.msg;
     p=`<div class="ring" style="background:${T[m.type].c}">✓</div><div class="big">${esc(m.title)}</div>${m.de?`<div class="de">${CHF}<span>${esc(m.de)}</span></div>`:''}<div class="date">${T[m.type].l} registrada a las ${hm(m.ts)} · ${LOC[m.loc]}</div><div>${esc(m.sub)}</div>`;
   }else{
